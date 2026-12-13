@@ -1,0 +1,275 @@
+<Window x:Class="WinVibe.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WinVibe" Height="780" Width="1180"
+        MinHeight="680" MinWidth="980"
+        WindowStartupLocation="CenterScreen"
+        Background="#0B1018"
+        FontFamily="Segoe UI"
+        Foreground="#F3F6FC">
+    <Grid Margin="18">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="238"/>
+            <ColumnDefinition Width="18"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="#141C29" BorderBrush="#293548"
+                BorderThickness="1" CornerRadius="22" Padding="18">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Top" Margin="0,4,0,26">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="42" Height="42" CornerRadius="13" Background="#25364C">
+                            <TextBlock Text="❄" FontSize="25" Foreground="#A9D2FF"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="WinVibe" FontSize="22" FontWeight="SemiBold"/>
+                            <TextBlock Text="WINDOWS CUSTOMIZER" FontSize="9"
+                                       Foreground="#91A0B4"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Bottom">
+                    <Border Background="#1B293A" CornerRadius="13" Padding="12" Margin="0,0,0,8">
+                        <StackPanel>
+                            <TextBlock Text="WINVIBE PREVIEW" FontSize="9" Foreground="#91A0B4"
+                                       FontWeight="SemiBold"/>
+                            <TextBlock Text="Версия 0.1.0" Margin="0,5,0,0" FontSize="13"/>
+                            <TextBlock Text="Windows 11 · x64" Foreground="#91A0B4" FontSize="11"/>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Text="Персонализация без лишнего."
+                               Foreground="#748398" FontSize="10" TextWrapping="Wrap"/>
+                </StackPanel>
+
+                <StackPanel>
+                    <TextBlock Text="МЕНЮ" FontSize="10" Foreground="#748398"
+                               FontWeight="SemiBold" Margin="4,0,0,12"/>
+                    <Button x:Name="OverviewNav" Tag="Overview" Click="Navigation_Click"
+                            Content="⌂   Обзор" Background="#26364B" Foreground="#F3F6FC"
+                            BorderThickness="0" HorizontalContentAlignment="Left"
+                            Padding="13,12" Margin="0,0,0,6"/>
+                    <Button x:Name="SnowNav" Tag="Snow" Click="Navigation_Click"
+                            Content="❄   Снег и эффекты" Background="Transparent" Foreground="#CFD8E6"
+                            BorderThickness="0" HorizontalContentAlignment="Left"
+                            Padding="13,12" Margin="0,0,0,6"/>
+                    <Button x:Name="WindowsNav" Tag="Windows" Click="Navigation_Click"
+                            Content="▣   Прозрачность окон" Background="Transparent" Foreground="#CFD8E6"
+                            BorderThickness="0" HorizontalContentAlignment="Left"
+                            Padding="13,12" Margin="0,0,0,6"/>
+                    <Button x:Name="CursorNav" Tag="Cursor" Click="Navigation_Click"
+                            Content="➤   Курсоры" Background="Transparent" Foreground="#CFD8E6"
+                            BorderThickness="0" HorizontalContentAlignment="Left"
+                            Padding="13,12" Margin="0,0,0,6"/>
+                    <Button x:Name="SettingsNav" Tag="Settings" Click="Navigation_Click"
+                            Content="⚙   Настройки" Background="Transparent" Foreground="#CFD8E6"
+                            BorderThickness="0" HorizontalContentAlignment="Left"
+                            Padding="13,12" Margin="0,0,0,6"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="64"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="4,0,4,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="PageTitle" Text="Обзор" FontSize="24" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="PageSubtitle" Text="Управляй внешним видом Windows 11"
+                               Foreground="#91A0B4" FontSize="12" Margin="0,3,0,0"/>
+                </StackPanel>
+                <Border Grid.Column="1" Background="#172436" BorderBrush="#2C405A"
+                        BorderThickness="1" CornerRadius="12" Padding="13,8"
+                        VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <Ellipse Width="7" Height="7" Fill="#78D6A0" Margin="0,0,8,0"/>
+                        <TextBlock Text="Windows 11" FontSize="11" Foreground="#C9D8EA"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <Grid>
+                    <StackPanel x:Name="OverviewPage">
+                        <Border Background="#192638" BorderBrush="#2B405A" BorderThickness="1"
+                                CornerRadius="20" Padding="25" Margin="0,0,0,14">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="180"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="ТВОЙ WINDOWS. ТВОИ ПРАВИЛА." FontSize="10"
+                                               Foreground="#A9C9EF" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Сделай рабочий стол&#10;по-настоящему своим."
+                                               FontSize="29" FontWeight="SemiBold"
+                                               Margin="0,9,0,8" TextWrapping="Wrap"/>
+                                    <TextBlock Text="Начни с зимнего оформления: снег будет падать, накапливаться на панели задач, а затем его уберёт бульдозер."
+                                               Foreground="#A5B4C7" FontSize="12"
+                                               TextWrapping="Wrap" MaxWidth="580"/>
+                                    <Button Content="Открыть настройки снега →" Click="OpenSnow_Click"
+                                            Background="#8AB4F8" Foreground="#101722"
+                                            BorderThickness="0" Padding="16,10" Margin="0,18,0,0"
+                                            HorizontalAlignment="Left" FontWeight="SemiBold"/>
+                                </StackPanel>
+                                <Border Grid.Column="1" Background="#21344A" CornerRadius="24"
+                                        Margin="10,0,0,0">
+                                    <Grid>
+                                        <Ellipse Width="105" Height="105" Fill="#2D4966"
+                                                 HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <TextBlock Text="❄" FontSize="76" Foreground="#C5E4FF"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </Border>
+
+                        <UniformGrid Columns="3" Margin="0,0,0,14">
+                            <Border Background="#151F2D" BorderBrush="#293548" BorderThickness="1"
+                                    CornerRadius="16" Padding="16" Margin="0,0,8,0">
+                                <StackPanel>
+                                    <TextBlock Text="❄" FontSize="23" Foreground="#A9D2FF"/>
+                                    <TextBlock Text="Снег" FontSize="15" FontWeight="SemiBold" Margin="0,10,0,3"/>
+                                    <TextBlock Text="Снегопад и накопление" FontSize="11" Foreground="#91A0B4"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="#151F2D" BorderBrush="#293548" BorderThickness="1"
+                                    CornerRadius="16" Padding="16" Margin="4,0">
+                                <StackPanel>
+                                    <TextBlock Text="◫" FontSize="23" Foreground="#A9D2FF"/>
+                                    <TextBlock Text="Окна" FontSize="15" FontWeight="SemiBold" Margin="0,10,0,3"/>
+                                    <TextBlock Text="Glass и размытие" FontSize="11" Foreground="#91A0B4"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="#151F2D" BorderBrush="#293548" BorderThickness="1"
+                                    CornerRadius="16" Padding="16" Margin="8,0,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="➤" FontSize="23" Foreground="#A9D2FF"/>
+                                    <TextBlock Text="Курсоры" FontSize="15" FontWeight="SemiBold" Margin="0,10,0,3"/>
+                                    <TextBlock Text="Свои наборы указателей" FontSize="11" Foreground="#91A0B4"/>
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+
+                        <Border Background="#151F2D" BorderBrush="#293548" BorderThickness="1"
+                                CornerRadius="16" Padding="18">
+                            <StackPanel>
+                                <TextBlock Text="Быстрый запуск" FontSize="16" FontWeight="SemiBold"/>
+                                <TextBlock Text="Включи снег прямо сейчас — эффект можно отключить в любой момент."
+                                           Foreground="#91A0B4" FontSize="11" Margin="0,5,0,13"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="Запустить снег" Click="StartSnow_Click"
+                                            Background="#8AB4F8" Foreground="#101722"
+                                            BorderThickness="0" Padding="16,9" FontWeight="SemiBold"/>
+                                    <Button Content="Остановить" Click="StopSnow_Click"
+                                            Background="#273448" Foreground="#E4ECF7"
+                                            BorderThickness="0" Padding="16,9" Margin="9,0,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel x:Name="SnowPage" Visibility="Collapsed">
+                        <Border Background="#151F2D" BorderBrush="#293548" BorderThickness="1"
+                                CornerRadius="18" Padding="22" Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock Text="Зимняя уборка рабочего стола" FontSize="19"
+                                           FontWeight="SemiBold"/>
+                                <TextBlock Text="Снежинки падают по экрану, снег постепенно ложится на верхний край панели задач. Когда слой накопится, бульдозер проедет и очистит его."
+                                           Foreground="#A5B4C7" FontSize="12" TextWrapping="Wrap"
+                                           Margin="0,8,0,18"/>
+                                <CheckBox x:Name="SnowEnabledCheckBox" Content="Включить снегопад и накопление снега"
+                                          Foreground="#F3F6FC" FontSize="13"
+                                          Checked="SnowOptions_Changed" Unchecked="SnowOptions_Changed"/>
+                                <CheckBox x:Name="BulldozerCheckBox" Content="Бульдозер автоматически убирает снег"
+                                          Foreground="#D5DFEC" FontSize="12" Margin="0,15,0,0"
+                                          Checked="SnowOptions_Changed" Unchecked="SnowOptions_Changed"/>
+                                <TextBlock Text="Интенсивность снегопада" FontSize="12"
+                                           Foreground="#C9D5E4" Margin="0,22,0,8"/>
+                                <DockPanel>
+                                    <TextBlock x:Name="IntensityValue" Text="45%" DockPanel.Dock="Right"
+                                               Foreground="#A9D2FF" FontWeight="SemiBold"/>
+                                    <Slider x:Name="IntensitySlider" Minimum="5" Maximum="100"
+                                            Value="45" TickFrequency="5" IsSnapToTickEnabled="False"
+                                            ValueChanged="IntensitySlider_Changed"/>
+                                </DockPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,22,0,0">
+                                    <Button Content="Запустить эффект" Click="StartSnow_Click"
+                                            Background="#8AB4F8" Foreground="#101722"
+                                            BorderThickness="0" Padding="16,10" FontWeight="SemiBold"/>
+                                    <Button Content="Остановить эффект" Click="StopSnow_Click"
+                                            Background="#273448" Foreground="#E4ECF7"
+                                            BorderThickness="0" Padding="16,10" Margin="9,0,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Background="#182638" BorderBrush="#2B405A" BorderThickness="1"
+                                CornerRadius="16" Padding="18">
+                            <StackPanel>
+                                <TextBlock Text="Как работает цикл" FontSize="15" FontWeight="SemiBold"/>
+                                <TextBlock Text="1. Начинается снегопад&#10;2. Слой снега становится толще&#10;3. Бульдозер проезжает вдоль панели задач&#10;4. Снег за ним исчезает&#10;5. Цикл начинается заново"
+                                           Foreground="#A5B4C7" FontSize="12" LineHeight="24"
+                                           Margin="0,8,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel x:Name="WindowsPage" Visibility="Collapsed">
+                        <Border Background="#151F2D" BorderBrush="#293548" BorderThickness="1"
+                                CornerRadius="18" Padding="22">
+                            <StackPanel>
+                                <TextBlock Text="Прозрачность окон" FontSize="19" FontWeight="SemiBold"/>
+                                <TextBlock Text="Glass / Acrylic" Foreground="#A9D2FF" FontSize="13"
+                                           Margin="0,15,0,5"/>
+                                <TextBlock Text="Раздел запланирован для следующего этапа. Здесь появятся эффекты размытия, прозрачность поддерживаемых окон и профили оформления. Глобальное изменение чужих окон потребует отдельной проверки совместимости."
+                                           Foreground="#A5B4C7" FontSize="12" TextWrapping="Wrap"/>
+                                <TextBlock Text="Статус: готовится к разработке" Foreground="#E9C27A"
+                                           FontSize="11" Margin="0,18,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel x:Name="CursorPage" Visibility="Collapsed">
+                        <Border Background="#151F2D" BorderBrush="#293548" BorderThickness="1"
+                                CornerRadius="18" Padding="22">
+                            <StackPanel>
+                                <TextBlock Text="Курсоры Windows" FontSize="19" FontWeight="SemiBold"/>
+                                <TextBlock Text="В следующем этапе здесь появятся наборы курсоров, предпросмотр и безопасное восстановление стандартной схемы."
+                                           Foreground="#A5B4C7" FontSize="12" TextWrapping="Wrap"
+                                           Margin="0,12,0,0"/>
+                                <TextBlock Text="Статус: готовится к разработке" Foreground="#E9C27A"
+                                           FontSize="11" Margin="0,18,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel x:Name="SettingsPage" Visibility="Collapsed">
+                        <Border Background="#151F2D" BorderBrush="#293548" BorderThickness="1"
+                                CornerRadius="18" Padding="22">
+                            <StackPanel>
+                                <TextBlock Text="Настройки WinVibe" FontSize="19" FontWeight="SemiBold"/>
+                                <TextBlock Text="Параметры эффектов сохраняются локально на этом компьютере."
+                                           Foreground="#A5B4C7" FontSize="12" Margin="0,8,0,18"/>
+                                <Button Content="Восстановить настройки по умолчанию"
+                                        Click="ResetSettings_Click" HorizontalAlignment="Left"
+                                        Background="#273448" Foreground="#E4ECF7"
+                                        BorderThickness="0" Padding="15,10"/>
+                                <TextBlock Text="Файл настроек: %LOCALAPPDATA%\WinVibe\settings.json"
+                                           Foreground="#78899F" FontSize="10" Margin="0,16,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>
