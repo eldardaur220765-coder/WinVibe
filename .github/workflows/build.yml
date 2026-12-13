@@ -1,0 +1,48 @@
+name: Build WinVibe
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Publish self-contained Windows application
+        shell: pwsh
+        run: dotnet publish src/WinVibe/WinVibe.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o publish
+
+      - name: Calculate SHA-256
+        shell: pwsh
+        run: |
+          $exe = "publish/WinVibe.exe"
+          if (!(Test-Path $exe)) {
+            throw "Build output not found: $exe"
+          }
+          $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          Set-Content -Path "publish/WinVibe.exe.sha256" -Value "$hash  WinVibe.exe" -Encoding ascii
+          Write-Host "SHA-256: $hash"
+
+      - name: Upload executable and checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: WinVibe-Windows-x64
+          path: |
+            publish/WinVibe.exe
+            publish/WinVibe.exe.sha256
+          if-no-files-found: error
+          retention-days: 30
