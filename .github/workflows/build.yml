@@ -14,11 +14,19 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 0
+      - name: Download source archive
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "winvibe-source.zip"
+          $source = "https://github.com/eldardaur220765-coder/WinVibe/archive/refs/heads/main.zip"
+          Invoke-WebRequest -Uri $source -OutFile $archive
+          Expand-Archive -Path $archive -DestinationPath $env:RUNNER_TEMP -Force
+          $root = Join-Path $env:RUNNER_TEMP "WinVibe-main"
+          if (!(Test-Path (Join-Path $root "src/WinVibe/WinVibe.csproj"))) {
+            throw "WinVibe project was not found in the downloaded source archive."
+          }
+          Get-ChildItem -Force $root | Copy-Item -Destination $env:GITHUB_WORKSPACE -Recurse -Force
+          Remove-Item $root -Recurse -Force
 
       - name: Install .NET 8
         uses: actions/setup-dotnet@v4
